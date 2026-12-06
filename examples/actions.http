@@ -61,3 +61,76 @@ Content-Type: application/json
     "barn buddy": "goat petting"
   }
 }
+
+###
+
+POST {{base}}/v1/actions/plan-tour-route
+Content-Type: application/json
+
+{
+  "key": "main",
+  "route": "family-1",
+  "time": 3000,
+  "party": 4,
+  "youngest": 5,
+  "shelter": false,
+  "wishes": ["goat petting", "sheep shearing"],
+  "start": "gate",
+  "pickup": {"venue": "gate", "time": 9900},
+  "venues": {"goat-meet": "goat-barn", "sheep-show": "sheep-pen", "duck-feed": "pond"},
+  "links": [
+    {"a": "gate", "b": "goat-barn", "minutes": 10},
+    {"a": "goat-barn", "b": "sheep-pen", "minutes": 10},
+    {"a": "sheep-pen", "b": "gate", "minutes": 5},
+    {"a": "sheep-pen", "b": "pond", "minutes": 8},
+    {"a": "pond", "b": "gate", "minutes": 8},
+    {"a": "sheep-pen", "b": "plaza", "minutes": 4},
+    {"a": "plaza", "b": "gate", "minutes": 4}
+  ],
+  "prefer": "animals"
+}
+
+###
+
+POST {{base}}/v1/actions/check-tour-stop
+Content-Type: application/json
+Idempotency-Key: checkin-goat-1
+
+{
+  "route": "family-1",
+  "session": "goat-meet",
+  "version": 1,
+  "time": 3600
+}
+
+###
+
+POST {{base}}/v1/actions/close-tour-link
+Content-Type: application/json
+
+{
+  "route": "family-1",
+  "a": "sheep-pen",
+  "b": "gate",
+  "time": 7000
+}
+
+###
+
+POST {{base}}/v1/actions/reroute-tour
+Content-Type: application/json
+
+{
+  "route": "family-1",
+  "expected": 1,
+  "time": 7900
+}
+
+###
+
+POST {{base}}/v1/actions/read-tour
+Content-Type: application/json
+
+{
+  "route": "family-1"
+}

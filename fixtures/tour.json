@@ -1,0 +1,425 @@
+[
+  {
+    "action": "stage-catalog",
+    "data": {
+      "key": "main",
+      "candidates": [
+        {
+          "id": "goat-meet",
+          "title": "Goat barn greeting",
+          "facets": {
+            "activity": 1,
+            "rest_group": 2,
+            "seats": 10,
+            "min_age": 0,
+            "sheltered": 1,
+            "duration": 30
+          },
+          "begin": 3600,
+          "end": 20000
+        },
+        {
+          "id": "sheep-show",
+          "title": "Sheep shearing demo",
+          "facets": {
+            "activity": 3,
+            "rest_group": 3,
+            "seats": 10,
+            "min_age": 0,
+            "sheltered": 1,
+            "duration": 30
+          },
+          "begin": 6000,
+          "end": 20000
+        },
+        {
+          "id": "duck-feed",
+          "title": "Duck pond feeding",
+          "facets": {
+            "activity": 4,
+            "rest_group": 4,
+            "seats": 8,
+            "min_age": 0,
+            "sheltered": 0,
+            "duration": 15
+          },
+          "begin": 8400,
+          "end": 20000
+        }
+      ],
+      "aliases": {}
+    },
+    "expect": {
+      "revision": 1,
+      "created": true
+    }
+  },
+  {
+    "action": "stage-policy",
+    "data": {
+      "key": "main",
+      "policy": {
+        "vocabulary": {
+          "goat": 1,
+          "petting": 1,
+          "sheep": 3,
+          "shearing": 3,
+          "duck": 4
+        },
+        "threshold": 1,
+        "max_wait": 480,
+        "load_age": 7200,
+        "fallback_hold": 5
+      }
+    },
+    "expect": {
+      "revision": 1
+    }
+  },
+  {
+    "action": "publish-catalog",
+    "data": {
+      "key": "main",
+      "revision": 1,
+      "generation": 0,
+      "reason": "operator release"
+    },
+    "expect": {
+      "generation": 1
+    }
+  },
+  {
+    "action": "publish-policy",
+    "data": {
+      "key": "main",
+      "revision": 1,
+      "generation": 0,
+      "reason": "operator release"
+    },
+    "expect": {
+      "generation": 1
+    }
+  },
+  {
+    "action": "record-signal",
+    "data": {
+      "event": "load-goat",
+      "subject": "goat-meet",
+      "kind": "attendance",
+      "time": 2900,
+      "value": 2,
+      "details": {
+        "key": "main",
+        "group": 2
+      }
+    },
+    "expect": {
+      "inserted": true
+    }
+  },
+  {
+    "action": "record-signal",
+    "data": {
+      "event": "load-sheep",
+      "subject": "sheep-show",
+      "kind": "attendance",
+      "time": 2900,
+      "value": 2,
+      "details": {
+        "key": "main",
+        "group": 3
+      }
+    },
+    "expect": {
+      "inserted": true
+    }
+  },
+  {
+    "action": "plan-tour-route",
+    "data": {
+      "key": "main",
+      "route": "family-1",
+      "time": 3000,
+      "party": 4,
+      "youngest": 5,
+      "shelter": false,
+      "wishes": [
+        "goat petting",
+        "sheep shearing"
+      ],
+      "start": "gate",
+      "pickup": {
+        "venue": "gate",
+        "time": 9900
+      },
+      "venues": {
+        "goat-meet": "goat-barn",
+        "sheep-show": "sheep-pen",
+        "duck-feed": "pond"
+      },
+      "links": [
+        {
+          "a": "gate",
+          "b": "goat-barn",
+          "minutes": 10
+        },
+        {
+          "a": "goat-barn",
+          "b": "sheep-pen",
+          "minutes": 10
+        },
+        {
+          "a": "sheep-pen",
+          "b": "gate",
+          "minutes": 5
+        },
+        {
+          "a": "sheep-pen",
+          "b": "pond",
+          "minutes": 8
+        },
+        {
+          "a": "pond",
+          "b": "gate",
+          "minutes": 8
+        },
+        {
+          "a": "sheep-pen",
+          "b": "plaza",
+          "minutes": 4
+        },
+        {
+          "a": "plaza",
+          "b": "gate",
+          "minutes": 4
+        }
+      ],
+      "prefer": "animals"
+    },
+    "expect": {
+      "created": true,
+      "version": 1,
+      "state": "active",
+      "next": {
+        "session": "goat-meet",
+        "venue": "goat-barn",
+        "begin": 3600,
+        "end": 5400,
+        "walk": 10,
+        "bonus": false
+      },
+      "pickup": {
+        "venue": "gate",
+        "time": 9900,
+        "arrival": 8100,
+        "catches": true
+      }
+    }
+  },
+  {
+    "action": "check-tour-stop",
+    "data": {
+      "route": "family-1",
+      "session": "goat-meet",
+      "version": 1,
+      "time": 3600
+    },
+    "expect": {
+      "advanced": true,
+      "next": {
+        "session": "sheep-show",
+        "venue": "sheep-pen",
+        "begin": 6000,
+        "end": 7800,
+        "walk": 10,
+        "bonus": false
+      }
+    }
+  },
+  {
+    "action": "check-tour-stop",
+    "data": {
+      "route": "family-1",
+      "session": "goat-meet",
+      "version": 1,
+      "time": 3600
+    },
+    "expect": {
+      "advanced": false,
+      "checked_at": 3600
+    }
+  },
+  {
+    "action": "check-tour-stop",
+    "data": {
+      "route": "family-1",
+      "session": "sheep-show",
+      "version": 1,
+      "time": 6000
+    },
+    "expect": {
+      "advanced": true,
+      "next": null
+    }
+  },
+  {
+    "action": "close-tour-link",
+    "data": {
+      "route": "family-1",
+      "a": "sheep-pen",
+      "b": "gate",
+      "time": 7000
+    },
+    "expect": {
+      "recorded": true,
+      "link": "gate/sheep-pen",
+      "closed_links": [
+        "gate/sheep-pen"
+      ]
+    }
+  },
+  {
+    "action": "read-tour",
+    "data": {
+      "route": "family-1"
+    },
+    "expect": {
+      "stale": true,
+      "version": 1
+    }
+  },
+  {
+    "action": "record-signal",
+    "data": {
+      "event": "load-duck",
+      "subject": "duck-feed",
+      "kind": "attendance",
+      "time": 7850,
+      "value": 1,
+      "details": {
+        "key": "main",
+        "group": 4
+      }
+    },
+    "expect": {
+      "inserted": true
+    }
+  },
+  {
+    "action": "reroute-tour",
+    "data": {
+      "route": "family-1",
+      "expected": 1,
+      "time": 7900
+    },
+    "expect": {
+      "rerouted": true,
+      "version": 2,
+      "stale": false,
+      "next": {
+        "session": "duck-feed",
+        "venue": "pond",
+        "begin": 8400,
+        "end": 9300,
+        "walk": 8,
+        "bonus": true
+      },
+      "rationale": {
+        "reason": "extra_animal_catches_shuttle",
+        "path": [
+          "sheep-pen",
+          "pond",
+          "gate"
+        ],
+        "walk_minutes": 16,
+        "bonus": [
+          "duck-feed"
+        ],
+        "arrival": 9780,
+        "shuttle": 9900,
+        "feasible_options": 3,
+        "options": [
+          {
+            "path": [
+              "sheep-pen",
+              "plaza",
+              "gate"
+            ],
+            "walk_minutes": 8,
+            "bonus": [],
+            "arrival": 8380
+          },
+          {
+            "path": [
+              "sheep-pen",
+              "pond",
+              "gate"
+            ],
+            "walk_minutes": 16,
+            "bonus": [
+              "duck-feed"
+            ],
+            "arrival": 9780
+          },
+          {
+            "path": [
+              "sheep-pen",
+              "goat-barn",
+              "gate"
+            ],
+            "walk_minutes": 20,
+            "bonus": [],
+            "arrival": 9100
+          }
+        ]
+      }
+    }
+  },
+  {
+    "action": "check-tour-stop",
+    "data": {
+      "route": "family-1",
+      "session": "duck-feed",
+      "version": 1,
+      "time": 8400
+    },
+    "error": 409
+  },
+  {
+    "action": "check-tour-stop",
+    "data": {
+      "route": "family-1",
+      "session": "sheep-show",
+      "version": 2,
+      "time": 6000
+    },
+    "expect": {
+      "advanced": false,
+      "checked_at": 6000
+    }
+  },
+  {
+    "action": "check-tour-stop",
+    "data": {
+      "route": "family-1",
+      "session": "duck-feed",
+      "version": 2,
+      "time": 8400
+    },
+    "expect": {
+      "advanced": true,
+      "next": null
+    }
+  },
+  {
+    "action": "read-tour",
+    "data": {
+      "route": "family-1"
+    },
+    "expect": {
+      "state": "complete",
+      "version": 2,
+      "next": null
+    }
+  }
+]
