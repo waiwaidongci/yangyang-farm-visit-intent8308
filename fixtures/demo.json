@@ -1,0 +1,286 @@
+[
+  {
+    "action": "stage-catalog",
+    "data": {
+      "key": "main",
+      "candidates": [
+        {
+          "id": "goat-meet",
+          "title": "Goat barn greeting",
+          "facets": {
+            "activity": 1,
+            "rest_group": 2,
+            "seats": 10,
+            "min_age": 4,
+            "sheltered": 1,
+            "duration": 25
+          },
+          "begin": 235,
+          "end": 2000
+        },
+        {
+          "id": "goat-walk",
+          "title": "Goat orchard walk",
+          "facets": {
+            "activity": 1,
+            "rest_group": 3,
+            "seats": 8,
+            "min_age": 8,
+            "sheltered": 0,
+            "duration": 45
+          },
+          "begin": 285,
+          "end": 2000
+        },
+        {
+          "id": "bee-view",
+          "title": "Hive over glass",
+          "facets": {
+            "activity": 2,
+            "rest_group": 5,
+            "seats": 7,
+            "min_age": 0,
+            "sheltered": 1,
+            "duration": 15
+          },
+          "begin": 270,
+          "end": 2000
+        }
+      ],
+      "aliases": {
+        "barn buddy": "goat petting"
+      }
+    },
+    "expect": {
+      "revision": 1,
+      "created": true
+    }
+  },
+  {
+    "action": "stage-policy",
+    "data": {
+      "key": "main",
+      "policy": {
+        "vocabulary": {
+          "goat": 1,
+          "petting": 1,
+          "hive": 2,
+          "bee": 2
+        },
+        "threshold": 1,
+        "max_wait": 20,
+        "load_age": 30,
+        "fallback_hold": 2
+      }
+    },
+    "expect": {
+      "revision": 1
+    }
+  },
+  {
+    "action": "publish-catalog",
+    "data": {
+      "key": "main",
+      "revision": 1,
+      "generation": 0,
+      "reason": "operator release"
+    },
+    "expect": {
+      "generation": 1
+    }
+  },
+  {
+    "action": "publish-policy",
+    "data": {
+      "key": "main",
+      "revision": 1,
+      "generation": 0,
+      "reason": "operator release"
+    },
+    "expect": {
+      "generation": 1
+    }
+  },
+  {
+    "action": "stage-catalog",
+    "data": {
+      "key": "main",
+      "candidates": [
+        {
+          "id": "goat-meet",
+          "title": "Goat barn greeting",
+          "facets": {
+            "activity": 1,
+            "rest_group": 2,
+            "seats": 10,
+            "min_age": 4,
+            "sheltered": 1,
+            "duration": 25
+          },
+          "begin": 235,
+          "end": 2000
+        },
+        {
+          "id": "goat-walk",
+          "title": "Goat orchard walk",
+          "facets": {
+            "activity": 1,
+            "rest_group": 3,
+            "seats": 8,
+            "min_age": 8,
+            "sheltered": 0,
+            "duration": 45
+          },
+          "begin": 285,
+          "end": 2000
+        },
+        {
+          "id": "bee-view",
+          "title": "Hive over glass",
+          "facets": {
+            "activity": 2,
+            "rest_group": 5,
+            "seats": 7,
+            "min_age": 0,
+            "sheltered": 1,
+            "duration": 15
+          },
+          "begin": 270,
+          "end": 2000
+        }
+      ],
+      "aliases": {
+        "barn buddy": "goat petting"
+      }
+    },
+    "expect": {
+      "revision": 1,
+      "created": false
+    }
+  },
+  {
+    "action": "publish-policy",
+    "data": {
+      "key": "main",
+      "revision": 1,
+      "generation": 0,
+      "reason": "operator release"
+    },
+    "error": 409
+  },
+  {
+    "action": "recommend-farm-sessions",
+    "data": {
+      "key": "main",
+      "decision": "tie",
+      "time": 220,
+      "query": "goat hive",
+      "party": 2,
+      "youngest": 5,
+      "shelter": true
+    },
+    "expect": {
+      "reason": "ambiguous",
+      "count": 0
+    }
+  },
+  {
+    "action": "explain-visit-intent",
+    "data": {
+      "key": "main",
+      "time": 220,
+      "query": "barn buddy"
+    },
+    "expect": {
+      "tokens": [
+        "goat",
+        "petting"
+      ],
+      "intent": 1
+    }
+  },
+  {
+    "action": "recommend-farm-sessions",
+    "data": {
+      "key": "main",
+      "decision": "family-a",
+      "time": 220,
+      "query": "barn buddy",
+      "party": 2,
+      "youngest": 5,
+      "shelter": true
+    },
+    "expect": {
+      "count": 1,
+      "reason": "resolved"
+    }
+  },
+  {
+    "action": "record-signal",
+    "data": {
+      "event": "rest-wrong-group",
+      "subject": "goat-meet",
+      "kind": "rest-extension",
+      "time": 218,
+      "value": 60,
+      "details": {
+        "key": "main",
+        "group": 3
+      }
+    },
+    "error": 409
+  },
+  {
+    "action": "record-signal",
+    "data": {
+      "event": "rest-note",
+      "subject": "goat-meet",
+      "kind": "rest-extension",
+      "time": 218,
+      "value": 60,
+      "details": {
+        "key": "main",
+        "group": 2
+      }
+    },
+    "expect": {
+      "inserted": true
+    }
+  },
+  {
+    "action": "recommend-farm-sessions",
+    "data": {
+      "key": "main",
+      "decision": "after-rest-extension",
+      "time": 220,
+      "query": "barn buddy",
+      "party": 2,
+      "youngest": 5,
+      "shelter": true
+    },
+    "expect": {
+      "count": 0,
+      "reason": "no_safe_availability"
+    }
+  },
+  {
+    "action": "read-rest-schedule",
+    "data": {
+      "key": "main",
+      "time": 220,
+      "group": 2
+    },
+    "expect": {
+      "sessions": [
+        {
+          "id": "goat-meet",
+          "start": 235,
+          "remaining": 8,
+          "mode": "estimated",
+          "rest": "extended",
+          "length_minutes": 25
+        }
+      ]
+    }
+  }
+]

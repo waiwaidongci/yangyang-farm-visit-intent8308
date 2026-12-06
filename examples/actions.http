@@ -1,0 +1,63 @@
+@base = http://127.0.0.1:19520
+
+GET {{base}}/health
+
+###
+
+GET {{base}}/v1/actions
+
+###
+
+POST {{base}}/v1/actions/stage-catalog
+Content-Type: application/json
+
+{
+  "key": "main",
+  "candidates": [
+    {
+      "id": "goat-meet",
+      "title": "Goat barn greeting",
+      "facets": {
+        "activity": 1,
+        "rest_group": 2,
+        "seats": 10,
+        "min_age": 4,
+        "sheltered": 1,
+        "duration": 25
+      },
+      "begin": 235,
+      "end": 2000
+    },
+    {
+      "id": "goat-walk",
+      "title": "Goat orchard walk",
+      "facets": {
+        "activity": 1,
+        "rest_group": 3,
+        "seats": 8,
+        "min_age": 8,
+        "sheltered": 0,
+        "duration": 45
+      },
+      "begin": 285,
+      "end": 2000
+    },
+    {
+      "id": "bee-view",
+      "title": "Hive over glass",
+      "facets": {
+        "activity": 2,
+        "rest_group": 5,
+        "seats": 7,
+        "min_age": 0,
+        "sheltered": 1,
+        "duration": 15
+      },
+      "begin": 270,
+      "end": 2000
+    }
+  ],
+  "aliases": {
+    "barn buddy": "goat petting"
+  }
+}

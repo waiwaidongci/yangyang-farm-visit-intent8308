@@ -1,0 +1,15 @@
+{
+  "key": "main",
+  "policy": {
+    "vocabulary": {
+      "goat": 1,
+      "petting": 1,
+      "hive": 2,
+      "bee": 2
+    },
+    "threshold": 1,
+    "max_wait": 20,
+    "load_age": 30,
+    "fallback_hold": 2
+  }
+}
